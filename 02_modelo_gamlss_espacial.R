@@ -94,3 +94,12 @@ ggplot(mapa) +
                        midpoint = 0, trans = "log", breaks = c(0.5, 1, 1.6), name = "Razao") +
   theme_void()
 ggsave("figuras/mapa_efeito_espacial.png", width = 6, height = 5, dpi = 300, bg = "white")
+
+# Mapas dos parametros ajustados e dos residuos
+mapa$mu <- fitted(m1, "mu")
+mapa$sigma <- fitted(m1, "sigma")
+mapa$nu <- fitted(m1, "nu")
+mapa$residuo <- resid(m1)
+png("figuras/mapas_parametros.png", width = 2800, height = 2400, res = 300)
+plot(mapa[c("mu", "sigma", "nu", "residuo")], border = "grey60", lwd = 0.2)
+dev.off()

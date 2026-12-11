@@ -5,7 +5,7 @@ Scripts em R e dados do artigo.
 Defina esta pasta como diretório de trabalho no R e rode os scripts em ordem.
 
 1. `01_dados_e_figuras.R`: correlações, Moran global e Moran local.
-2. `02_modelo_gamlss_espacial.R`: modelos BCPEo sem e com efeito espacial, comparação, *worm plot*, efeitos das covariáveis, coeficientes e mapa.
+2. `02_modelo_gamlss_espacial.R`: modelos BCPEo sem e com efeito espacial, comparação, *worm plot*, efeitos das covariáveis, coeficientes e mapas.
 3. `03_validacao_cruzada.R`: validação cruzada em 10 partes (demorado).
 
 Pacotes: `sf`, `spdep`, `gamlss`, `gamlss.add`, `ggplot2`. Testado no R 4.5.3.

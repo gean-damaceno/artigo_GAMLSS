@@ -28,6 +28,12 @@ deviance1 <- numeric(10)
 erro0 <- numeric(853)
 erro1 <- numeric(853)
 
+# Modelo sem espaco com todos os municipios (valores iniciais para as 10 partes)
+completo <- gamlss(incidencia ~ lpib + arborizacao + idhm + esgotamento,
+                   sigma.formula = ~ ldens + pop_urbana + idhm,
+                   nu.formula = ~ arborizacao, tau.formula = ~ 1,
+                   family = BCPEo, data = dados, method = RS(100))
+
 for (j in 1:10) {
   # Peso zero: o municipio nao participa do ajuste, mas e previsto
   dados$peso <- as.numeric(parte != j)
@@ -35,7 +41,8 @@ for (j in 1:10) {
   m0 <- gamlss(incidencia ~ lpib + arborizacao + idhm + esgotamento,
                sigma.formula = ~ ldens + pop_urbana + idhm,
                nu.formula = ~ arborizacao, tau.formula = ~ 1,
-               family = BCPEo, data = dados, weights = peso, method = RS(100))
+               family = BCPEo, data = dados, weights = peso, method = RS(300),
+               start.from = completo)
 
   m1 <- gamlss(incidencia ~ lpib + arborizacao + idhm + esgotamento +
                  ga(~ s(codigo, bs = "mrf", k = 150, xt = xt, sp = 0.35)),
